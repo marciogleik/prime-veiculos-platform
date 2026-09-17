@@ -17,7 +17,7 @@ export default async function CatalogoPage() {
   const { data: dbVehicles } = await supabase
     .from("vehicles")
     .select("*, brand:brands(*), photos:vehicle_photos(*)")
-    .eq("status", "disponível")
+    .in("status", ["disponível", "vendido"])
     .order("created_at", { ascending: false });
 
   const { data: dbBrands } = await adminSupabase
