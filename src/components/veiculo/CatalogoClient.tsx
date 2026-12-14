@@ -290,7 +290,7 @@ export default function CatalogoClient({ vehicles, brands }: CatalogoClientProps
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {filtered.map((vehicle, index) => (
               <motion.div
                 key={vehicle.id}
@@ -298,7 +298,7 @@ export default function CatalogoClient({ vehicles, brands }: CatalogoClientProps
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.05, ease: [0.22, 1, 0.36, 1] }}
               >
                 <VeiculoCard veiculo={vehicle} />
               </motion.div>

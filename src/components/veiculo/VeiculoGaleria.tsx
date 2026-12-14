@@ -28,6 +28,7 @@ export default function VeiculoGaleria({ photos }: VeiculoGaleriaProps) {
           src={photos[indexAtivo].url}
           alt={`Foto ${indexAtivo + 1}`}
           fill
+          sizes="(max-width: 1024px) 100vw, 66vw"
           className="object-cover transition-transform duration-700 hover:scale-105"
           priority
         />
@@ -75,6 +76,7 @@ export default function VeiculoGaleria({ photos }: VeiculoGaleriaProps) {
               src={photo.url}
               alt={`Thumbnail ${i + 1}`}
               fill
+              sizes="96px"
               className="object-cover"
             />
           </button>

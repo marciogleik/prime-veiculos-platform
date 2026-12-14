@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 
 interface HeroProps {
   brands: { id: string; name: string }[];
@@ -29,13 +28,12 @@ export default function Hero({ brands }: HeroProps) {
     <section className="relative min-h-[95vh] flex items-center pt-24 overflow-hidden bg-black">
       {/* Full-bleed background */}
       <div className="absolute inset-0 z-0">
-        <motion.img 
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          src="/hero-prime-original-4k.png" 
-          alt="Showroom Prime Veículos" 
-          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_45%] opacity-90"
+        <img
+          src="/hero-prime-original-4k.png"
+          alt="Showroom Prime Veículos"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_45%] opacity-90 animate-hero-zoom"
         />
         
         {/* Enhanced 4K Original Dealership Photo */}
@@ -48,40 +46,33 @@ export default function Hero({ brands }: HeroProps) {
 
       <div className="container mx-auto px-6 relative z-20">
         <div className="max-w-3xl text-white">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+          <div
+            style={{ animationDelay: "0.2s" }}
+            className="animate-fade-up"
           >
             <Badge className="mb-8 bg-primary/20 hover:bg-primary/30 text-primary border-primary/20 py-2 px-6 rounded-full font-black text-xs tracking-[0.2em] uppercase">
               Experiência Prime
             </Badge>
-          </motion.div>
+          </div>
 
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-4xl sm:text-6xl md:text-8xl font-display font-black leading-[0.95] mb-8 tracking-tighter"
+          <h1
+            style={{ animationDelay: "0.4s" }}
+            className="animate-fade-up text-4xl sm:text-6xl md:text-8xl font-display font-black leading-[0.95] mb-8 tracking-tighter"
           >
             Seu próximo carro <br />
             está na <span className="inline-block px-2 -mx-2 bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent italic drop-shadow-sm">Prime Veículos</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="text-lg md:text-xl text-gray-400 mb-12 max-w-lg leading-relaxed font-medium tracking-tight"
+          <p
+            style={{ animationDelay: "0.6s" }}
+            className="animate-fade-up text-lg md:text-xl text-gray-400 mb-12 max-w-lg leading-relaxed font-medium tracking-tight"
           >
             Seminovos selecionados, procedência garantida e as melhores condições para você conquistar seu novo carro com total segurança.
-          </motion.p>
+          </p>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.8 }}
-            className="glass-panel p-1.5 rounded-antigravity-lg shadow-antigravity flex flex-col md:flex-row gap-0 max-w-4xl border border-white/20 items-center overflow-hidden group/search"
+          <div
+            style={{ animationDelay: "0.8s" }}
+            className="animate-fade-scale glass-panel p-1.5 rounded-antigravity-lg shadow-antigravity flex flex-col md:flex-row gap-0 max-w-4xl border border-white/20 items-center overflow-hidden group/search"
           >
             <div className="flex-1 w-full">
             <Select value={marca || ""} onValueChange={(val: string | null) => setMarca(val ?? undefined)}>
@@ -122,7 +113,7 @@ export default function Hero({ brands }: HeroProps) {
               BUSCAR
               <Search className="ml-3 size-5 group-hover:scale-110 transition-transform" />
             </Button>
-          </motion.div>
+          </div>
 
         </div>
       </div>

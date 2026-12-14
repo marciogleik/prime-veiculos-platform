@@ -17,7 +17,7 @@ export default function VehicleGrid() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <AnimatePresence mode="popLayout">
+      <AnimatePresence mode="popLayout" initial={false}>
         {vehicles.map((vehicle, index) => (
           <motion.div
             key={vehicle.id}
@@ -26,7 +26,7 @@ export default function VehicleGrid() {
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ 
               duration: 0.5, 
-              delay: index * 0.1,
+              delay: Math.min(index, 6) * 0.1,
               ease: [0.22, 1, 0.36, 1] 
             }}
             layout
