@@ -21,6 +21,7 @@ import { useState } from "react";
 import FotoUpload from "./FotoUpload";
 import { Loader2, Save, Car, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { saveVehicle } from "@/lib/actions/vehicles";
 import { createClient } from "@/lib/supabase/client";
 
@@ -46,6 +47,12 @@ const vehicleSchema = z.object({
 });
 
 type VehicleFormValues = z.infer<typeof vehicleSchema>;
+
+const FIELD_LABELS: Record<string, string> = {
+  brand_id: "Marca", model: "Modelo", version: "Versão", year_fab: "Ano de fabricação", year_model: "Ano do modelo",
+  price: "Preço", mileage: "Quilometragem", color: "Cor", transmission: "Câmbio", fuel: "Combustível",
+  description: "Descrição", optionals: "Opcionais", status: "Status", plate: "Placa", renavam: "Renavam",
+};
 
 const BRAND_SUGGESTIONS = [
   "Porsche", "BMW", "Mercedes-Benz", "Mercedes-AMG", "Audi", "Lamborghini",
@@ -110,7 +117,7 @@ export default function VeiculoForm({
     })) || []
   );
   const [isGeneratingAi, setIsGeneratingAi] = useState(false);
-  const [displayPrice, setDisplayPrice] = useState(initialData?.price ? (initialData.price / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : "");
+  const [displayPrice, setDisplayPrice] = useState(initialData?.price ? Number(initialData.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : "");
   const [displayKm, setDisplayKm] = useState(initialData?.mileage ? initialData.mileage.toLocaleString('pt-BR') : "");
 
   const filteredSuggestions = BRAND_SUGGESTIONS.filter(
@@ -152,6 +159,11 @@ export default function VeiculoForm({
           status: initialData.status as any,
           transmission: initialData.transmission as any,
           fuel: initialData.fuel as any,
+          // O banco guarda campos vazios como null; o formulário só aceita texto/lista
+          version: initialData.version ?? "",
+          color: initialData.color ?? "",
+          description: initialData.description ?? "",
+          optionals: initialData.optionals ?? [],
           plate: initialData.plate || "",
           renavam: initialData.renavam || "",
           sync_photos: initialData.sync_photos ?? true,
@@ -248,6 +260,12 @@ export default function VeiculoForm({
     }
   };
 
+  // Sem isto, um campo inválido fazia o botão SALVAR não dar nenhum retorno
+  const onInvalid = (fieldErrors: Record<string, any>) => {
+    const messages = Object.entries(fieldErrors).map(([field, e]) => `${FIELD_LABELS[field] ?? field}: ${e?.message ?? "inválido"}`);
+    toast.error(`Não foi possível salvar. Confira: ${messages.join("; ")}`);
+  };
+
   const handlePhotosChange = (newPhotos: any[]) => {
     // Identify which existing photos were removed
     const removed = photos.filter(p => p.id && !newPhotos.find(np => np.id === p.id));
@@ -262,7 +280,7 @@ export default function VeiculoForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 sm:space-y-12 pb-10 sm:pb-20">
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-8 sm:space-y-12 pb-10 sm:pb-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
         {/* Main fields */}
         <div className="lg:col-span-8 space-y-6 sm:space-y-8">
